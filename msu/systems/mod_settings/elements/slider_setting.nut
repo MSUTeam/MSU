@@ -45,13 +45,8 @@
 		return ret;
 	}
 
-	function flagDeserialize( _in )
+	function isValueValid( _value )
 	{
-		base.flagDeserialize(_in);
-		if (this.Values.find(this.Value) == null)
-		{
-			::logError("Value \'" + this.Value + "\' not contained in array for setting " + this.getID() + " in mod " + this.getMod().getID());
-			this.reset();
-		}
+		return this.Values.find(_value) != null;
 	}
 }

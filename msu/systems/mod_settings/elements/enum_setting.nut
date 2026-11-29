@@ -31,14 +31,9 @@
 		return ret;
 	}
 
-	function flagDeserialize( _in )
+	function isValueValid( _value )
 	{
-		base.flagDeserialize(_in);
-		if (this.Array.find(this.Value) == null)
-		{
-			::logError("Value \'" + this.Value + "\' not contained in array for setting " + this.getID() + " in mod " + this.getMod().getID());
-			this.Value = this.Array[0];
-		}
+		return this.Array.find(_value) != null;
 	}
 
 	//Note the Array ISN'T serialized

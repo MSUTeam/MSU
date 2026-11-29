@@ -72,11 +72,22 @@
 		}
 	}
 
+	function isValueValid( _value )
+	{
+		return true;
+	}
+
 	function set( _newValue, _updateJS = true, _updatePersistence = true, _updateBeforeChangeCallback = true, _force = false, _updateAfterChangeCallback = true)
 	{
 		if (this.Locked)
 		{
 			::logError("Setting \'" + this.Name + "\'' is locked and its value cannot be changed. Lock reason: " + this.getLockReason());
+			return false;
+		}
+
+		if (!this.isValueValid(_newValue))
+		{
+			::logError("Value \'" + _newValue + "\' is not valid for setting \'" + this.Name + "\'");
 			return false;
 		}
 

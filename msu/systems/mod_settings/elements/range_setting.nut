@@ -30,6 +30,11 @@
 		return this.Step;
 	}
 
+	function isValueValid( _value )
+	{
+		return _value >= this.Min && _value <= this.Max;
+	}
+
 	function getUIData( _flags = [] )
 	{
 		local ret = base.getUIData(_flags);
