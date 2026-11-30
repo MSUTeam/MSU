@@ -76,6 +76,9 @@
 			while(_object != null);
 			return false;
 
+		case "class":
+			return _member in _object;
+
 		case "array":
 			return _object.find(_member) != null;
 
