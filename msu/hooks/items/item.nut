@@ -46,11 +46,11 @@
 		return 1.0;
 	}
 
-	q.getDescription = @(__original) function()
+	q.__MSU_getDescriptionPrefix <- function()
 	{
 		if (!::MSU.Mod.ModSettings.getSetting("ExpandedItemTooltips").getValue())
 		{
-			return __original();
+			return "";
 		}
 
 		local names = "";
@@ -66,7 +66,12 @@
 			}
 		}
 
-		return names != "" ? "[color=" + ::Const.UI.Color.NegativeValue + "]" + names.slice(0, -2) + "[/color]\n\n" + __original() : __original();
+		return names != "" ? "[color=" + ::Const.UI.Color.NegativeValue + "]" + names.slice(0, -2) + "[/color]\n\n" : "";
+	}
+
+	q.getDescription = @(__original) function()
+	{
+		return this.__MSU_getDescriptionPrefix() + __original();
 	}
 
 	// VanillaFix: https://steamcommunity.com/app/365360/discussions/1/604159344068529469/
