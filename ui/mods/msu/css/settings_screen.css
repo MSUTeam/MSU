@@ -240,6 +240,21 @@
 	margin-bottom: 0.0rem;
 }
 
+.msu-settings-screen .dialog .content .l-page-container .range-container.full-width
+{
+	width: 70rem;
+}
+
+.msu-settings-screen .dialog .content .l-page-container .range-container.full-width .scale-control
+{
+	width: 68rem;
+}
+
+.msu-settings-screen .dialog .content .l-page-container .range-container.full-width .scale-label
+{
+	white-space: nowrap;
+}
+
 .msu-settings-screen .dialog .content .l-list-container
 {
 	width: 25.2rem;

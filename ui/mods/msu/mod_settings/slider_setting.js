@@ -1,6 +1,7 @@
 var SliderSetting = function (_mod, _page, _setting, _parentDiv)
 {
 	RangeSetting.call(this, _mod, _page, _setting, _parentDiv);
+	if (_setting.fullWidth) this.layout.addClass('full-width');
 };
 
 // Inheritance in JS
