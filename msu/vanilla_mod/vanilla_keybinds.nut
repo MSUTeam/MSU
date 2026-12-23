@@ -335,21 +335,21 @@ if (::Hooks.getMod("vanilla").getVersion() >= ::Hooks.SQClass.ModVersion("1.5.2-
 
 ::MSU.Vanilla.Keybinds.addSQKeybind("tactical_toggleStatsOverlays", "alt", ::MSU.Key.State.Tactical, function()
 {
-	if (this.m.MenuStack.hasBacksteps()) return;
+	if (this.m.MenuStack.hasBacksteps() || this.isInCharacterScreen()) return;
 	this.topbar_options_onToggleStatsOverlaysButtonClicked();
 	return true;
 }, "Toggle Stats Overlay");
 
 ::MSU.Vanilla.Keybinds.addSQKeybind("tactical_toggleTreesButton", "t", ::MSU.Key.State.Tactical, function()
 {
-	if (this.m.MenuStack.hasBacksteps()) return;
+	if (this.m.MenuStack.hasBacksteps() || this.isInCharacterScreen()) return;
 	this.topbar_options_onToggleTreesButtonClicked();
 	return true;
 }, "Toggle Trees");
 
 ::MSU.Vanilla.Keybinds.addSQKeybind("tactical_toggleHighlightBlockedTiles", "b", ::MSU.Key.State.Tactical, function()
 {
-	if (this.m.MenuStack.hasBacksteps()) return;
+	if (this.m.MenuStack.hasBacksteps() || this.isInCharacterScreen()) return;
 	this.topbar_options_onToggleHighlightBlockedTilesButtonClicked();
 	return true;
 }, "Toggle Highlighting Blocked Tiles");
