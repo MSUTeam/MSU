@@ -58,15 +58,27 @@ MSUConnection.prototype.getUpdateCheckPromise = function (_updateURL)
 	return ret;
 }
 
+// Passing releases of all the mods in a repo to Squirrel for each of them would be slow
+MSUConnection.prototype.filterReleases = function (_data, _prefix)
+{
+	if (!$.isArray(_data)) return _data;
+	return _data.filter(function (_rec)
+	{
+		return !("tag_name" in _rec) || _rec.tag_name.indexOf(_prefix) === 0;
+	});
+}
+
 MSUConnection.prototype.checkForModUpdates = function (_modsWithUpdateData)
 {
 	var self = this;
 	var modIDs = [];
 	var promises = [];
-	$.each(_modsWithUpdateData, function (_id, _version)
+	var promisesByURL = {}; // mods sharing a repo share the request, GitHub allows 60 per hour
+	$.each(_modsWithUpdateData, function (_id, _source)
 	{
 		modIDs.push(_id);
-		promises.push(self.getUpdateCheckPromise(_version));
+		if (!(_source.URL in promisesByURL)) promisesByURL[_source.URL] = self.getUpdateCheckPromise(_source.URL);
+		promises.push(promisesByURL[_source.URL]);
 	})
 	$.when.apply($, promises).done(function()
 	{
@@ -76,7 +88,7 @@ MSUConnection.prototype.checkForModUpdates = function (_modsWithUpdateData)
 		{
 			if (args[_i] != null)
 			{
-				modVersionData[_modID] = args[_i];
+				modVersionData[_modID] = self.filterReleases(args[_i], _modsWithUpdateData[_modID].Prefix);
 			}
 		})
 		self.compareModVersions(modVersionData)

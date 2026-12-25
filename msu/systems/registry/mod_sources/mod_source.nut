@@ -4,6 +4,8 @@
 	static Regex = null;
 	static BadURLMessage = "A link must be pointing to a specific mod.";
 	static Icon = null;
+	// Tag prefix of the mod in a repo with several mods. Set via Mod.Registry.addModSource(..., {Prefix = ...})
+	Prefix = "";
 	__BaseURL = null; //basic URL that is passed
 	__UpdateCheckURL = null; // URL where we check for updates
 	__TargetURL = null; // URL to the release/update source
