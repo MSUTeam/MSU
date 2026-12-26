@@ -5,8 +5,6 @@
 	static Regex = regexp(@"https://github.com/([-\w]+)/([-\w]+).*");
 	static BadURLMessage = "A link must INCLUDE A TRAILING SLASH (/) and point into a Github repository, e.g. 'https://github.com/MSUteam/MSU/', or a subtree, e.g. 'https://github.com/Suor/battle-brothers-mods/tree/master/autopilot/'.";
 	static Icon = "github";
-	// This is one is set via Mod.Registry.addModSource(..., {Prefix = ...}) -> base.constructor()
-	Prefix = ""
 
 	function setUpdateCheckURL()
 	{

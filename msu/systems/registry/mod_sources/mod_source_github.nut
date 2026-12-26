@@ -9,7 +9,7 @@
 	function setUpdateCheckURL()
 	{
 		local capture = this.Regex.capture(this.__BaseURL);
-		this.__UpdateCheckURL = "https://api.github.com/repos/" + ::MSU.regexMatch(capture, this.__BaseURL, 1) + "/" + ::MSU.regexMatch(capture, this.__BaseURL, 2) + "/releases/latest";
+		this.__UpdateCheckURL = "https://api.github.com/repos/" + ::MSU.regexMatch(capture, this.__BaseURL, 1) + "/" + ::MSU.regexMatch(capture, this.__BaseURL, 2) + (this.Prefix == "" ? "/releases/latest" : "/releases?per_page=100");
 	}
 
 	function setTargetURL( _data )
@@ -20,7 +20,24 @@
 
 	function extractRelease( _data )
 	{
+		if (this.Prefix != "") return this.extractPrefixedRelease(_data);
 		this.setTargetURL(_data);
 		return {Version = _data.tag_name, Changes = _data.body};
+	}
+
+	function extractPrefixedRelease( _releases )
+	{
+		local latest = null, maxVersion = "0.0.0";
+		foreach (release in _releases)
+		{
+			if (release.prerelease || !::MSU.String.startsWith(release.tag_name, this.Prefix)) continue;
+			local version = release.tag_name.slice(this.Prefix.len());
+			if (!::MSU.SemVer.isSemVer(version) || !::MSU.SemVer.compareVersionWithOperator(version, ">", maxVersion)) continue;
+			latest = release;
+			maxVersion = version;
+		}
+		if (latest == null) return null;
+		this.setTargetURL(latest);
+		return {Version = maxVersion, Changes = latest.body};
 	}
 }

@@ -57,7 +57,8 @@
 		{
 			if (mod.Registry.hasUpdateSource())
 			{
-				ret[mod.getID()] <- mod.Registry.getUpdateSource().getUpdateCheckURL();
+				local source = mod.Registry.getUpdateSource();
+				ret[mod.getID()] <- {URL = source.getUpdateCheckURL(), Prefix = source.Prefix};
 			}
 		}
 		return ret;
