@@ -40,7 +40,9 @@
 				::logError("Register your mod using the same ID with mod_hooks before creating a ::MSU.Class.Mod");
 				throw ::MSU.Exception.KeyNotFound(_mod.getID());
 			}
-			if (::Hooks.getMod(_mod.getID()).getVersionString() != _mod.getVersionString())
+			// Modern Hooks up to 0.7.0 loses build metadata
+			local withoutMetadata = @(_version) split(_version, "+")[0];
+			if (withoutMetadata(::Hooks.getMod(_mod.getID()).getVersionString()) != withoutMetadata(_mod.getVersionString()))
 			{
 				::logError("Register your mod using the same version with mod_hooks before creating a ::MSU.Class.Mod");
 				throw ::MSU.Exception.InvalidValue(_mod.getVersionString());
